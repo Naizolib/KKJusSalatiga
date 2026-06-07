@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KK Jus Salatiga – Jus Segar, Sehat & Menyegarkan</title>
+<meta name="description" content="KK Jus Salatiga menyediakan jus buah segar berkualitas terbaik dengan harga terjangkau. Pesan via WhatsApp atau GoFood.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #4CAF50;
+    --green-dark: #388E3C;
+    --green-light: #81C784;
+    --orange: #FFA726;
+    --orange-dark: #F57C00;
+    --white: #FFFFFF;
+    --cream: #FFFDF8;
+    --cream2: #FFF8F0;
+    --text-dark: #1a2e1a;
+    --text-mid: #3d5a3e;
+    --text-light: #6b8f6b;
+    --shadow: 0 8px 32px rgba(76,175,80,0.12);
+    --shadow-hover: 0 16px 48px rgba(76,175,80,0.22);
+    --radius: 20px;
+    --radius-sm: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* Loading Screen */
+  #loading {
+    position: fixed; inset: 0;
+    background: linear-gradient(135deg, #e8f5e9 0%, #fff8e1 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+  }
+  #loading.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+  .loading-icon { font-size: 3rem; animation: bounce 0.8s infinite alternate; }
+  .loading-text { font-family: 'Poppins', sans-serif; font-weight: 800; color: var(--green); font-size: 1.4rem; margin-top: 12px; }
+  .loading-bar { width: 200px; height: 4px; background: #e8f5e9; border-radius: 99px; margin-top: 16px; overflow: hidden; }
+  .loading-bar-fill { height: 100%; background: linear-gradient(90deg, var(--green), var(--orange)); border-radius: 99px; animation: load-bar 1.5s ease forwards; }
+  @keyframes load-bar { from { width: 0%; } to { width: 100%; } }
+  @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+
+  /* Dark Mode */
+  body.dark {
+    --cream: #1a2e1a;
+    --cream2: #1f3520;
+    --white: #243824;
+    --text-dark: #e8f5e9;
+    --text-mid: #a5d6a7;
+    --text-light: #81c784;
+    background: #1a2e1a;
+  }
+  body.dark .navbar { background: rgba(26,46,26,0.96); }
+  body.dark .card { background: #243824; }
+  body.dark .info-card { background: #243824; }
+  body.dark .menu-card { background: #243824; }
+  body.dark .feat-card { background: #243824; }
+  body.dark footer { background: #122012; }
+  body.dark .footer-bottom { background: #0a150a; }
+
+  /* Navbar */
+  .navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(255,253,248,0.95);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 20px rgba(76,175,80,0.1);
+    transition: all 0.3s ease;
+    padding: 0 5%;
+  }
+  .navbar.scrolled { box-shadow: 0 4px 30px rgba(76,175,80,0.2); }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1.2rem;
+    color: var(--green);
+  }
+  .nav-logo span { color: var(--orange); }
+  .nav-logo-icon { font-size: 1.6rem; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    color: var(--text-mid); transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 2px; background: var(--green); border-radius: 2px;
+    transform: scaleX(0); transition: transform 0.2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .btn-order {
+    background: var(--green); color: #fff;
+    border: none; padding: 10px 22px;
+    border-radius: 50px; font-family: 'Nunito', sans-serif;
+    font-weight: 700; font-size: 0.9rem;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 15px rgba(76,175,80,0.3);
+  }
+  .btn-order:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(76,175,80,0.4); }
+  .dark-toggle {
+    background: none; border: 2px solid var(--green-light);
+    border-radius: 50px; padding: 6px 14px; cursor: pointer;
+    font-size: 1rem; transition: all 0.2s;
+  }
+  .dark-toggle:hover { background: var(--green); color: #fff; }
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; background: none; border: none; padding: 4px;
+  }
+  .hamburger span { display: block; width: 24px; height: 2.5px; background: var(--green); border-radius: 2px; transition: all 0.3s; }
+  .mobile-menu {
+    display: none; flex-direction: column; padding: 16px 5%;
+    border-top: 1px solid rgba(76,175,80,0.1);
+    background: rgba(255,253,248,0.98);
+  }
+  body.dark .mobile-menu { background: rgba(26,46,26,0.98); }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { text-decoration: none; color: var(--text-mid); font-weight: 700; padding: 10px 0; border-bottom: 1px solid rgba(76,175,80,0.08); font-size: 1rem; }
+  .mobile-menu .btn-order { margin-top: 12px; text-align: center; }
+
+  /* Hero */
+  #beranda {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #e8f5e9 0%, #fffde7 50%, #fff8e1 100%);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 100px 5% 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .hero-deco {
+    position: absolute; border-radius: 50%; opacity: 0.12; pointer-events: none;
+  }
+  .hero-deco-1 { width: 500px; height: 500px; background: var(--green); top: -100px; right: -100px; }
+  .hero-deco-2 { width: 300px; height: 300px; background: var(--orange); bottom: -50px; left: -80px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(76,175,80,0.12); color: var(--green);
+    padding: 6px 16px; border-radius: 50px;
+    font-weight: 700; font-size: 0.8rem; margin-bottom: 20px;
+    border: 1px solid rgba(76,175,80,0.2);
+  }
+  .hero-title {
+    font-family: 'Poppins', sans-serif; font-weight: 900;
+    font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.15;
+    color: var(--text-dark); margin-bottom: 16px;
+  }
+  .hero-title .accent-green { color: var(--green); }
+  .hero-title .accent-orange { color: var(--orange); }
+  .hero-sub {
+    font-size: 1rem; color: var(--text-light); line-height: 1.7;
+    max-width: 440px; margin-bottom: 32px;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--green); color: #fff;
+    border: none; padding: 14px 30px;
+    border-radius: 50px; font-weight: 700; font-size: 1rem;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.25s; box-shadow: 0 6px 20px rgba(76,175,80,0.35);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(76,175,80,0.45); background: var(--green-dark); }
+  .btn-wa {
+    background: #25D366; color: #fff;
+    border: none; padding: 14px 30px;
+    border-radius: 50px; font-weight: 700; font-size: 1rem;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.25s; box-shadow: 0 6px 20px rgba(37,211,102,0.3);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-wa:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(37,211,102,0.4); background: #1eba57; }
+  .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; }
+  .hero-glass {
+    background: rgba(255,255,255,0.65);
+    backdrop-filter: blur(16px);
+    border: 1.5px solid rgba(255,255,255,0.8);
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(76,175,80,0.18);
+    position: relative;
+    width: 100%;
+  }
+  .juice-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+  }
+  .juice-item {
+    background: white; border-radius: var(--radius-sm);
+    padding: 16px 10px; text-align: center;
+    box-shadow: 0 4px 16px rgba(76,175,80,0.1);
+    transition: transform 0.25s;
+    cursor: default;
+  }
+  .juice-item:hover { transform: translateY(-4px); }
+  .juice-emoji { font-size: 2.2rem; display: block; margin-bottom: 6px; }
+  .juice-photo {
+    width: 70px; height: 70px; object-fit: cover;
+    border-radius: 12px; margin-bottom: 6px;
+    display: block; margin-left: auto; margin-right: auto;
+  }
+  .juice-name { font-size: 0.72rem; font-weight: 700; color: var(--text-mid); }
+  .juice-price { font-size: 0.68rem; color: var(--orange); font-weight: 800; margin-top: 2px; }
+  .hero-leaf {
+    position: absolute; font-size: 2rem;
+    animation: float 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .hero-leaf.l1 { top: -20px; right: -20px; animation-delay: 0s; }
+  .hero-leaf.l2 { bottom: 10px; left: -15px; animation-delay: 1s; }
+  .hero-leaf.l3 { top: 50%; right: -25px; animation-delay: 0.5s; }
+  @keyframes float { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-10px) rotate(5deg)} }
+
+  /* Info Cards */
+  .info-section {
+    padding: 0 5% 60px;
+    background: linear-gradient(135deg, #e8f5e9 0%, #fff8e1 100%);
+  }
+  .info-cards {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .info-card {
+    background: white; border-radius: var(--radius); padding: 28px 24px;
+    box-shadow: var(--shadow); text-align: center;
+    border-top: 4px solid var(--green);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .info-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+  .info-icon { font-size: 2rem; margin-bottom: 10px; }
+  .info-title { font-weight: 800; color: var(--green); font-size: 1rem; margin-bottom: 6px; }
+  .info-text { color: var(--text-light); font-size: 0.88rem; line-height: 1.5; }
+
+  /* Sections generic */
+  section { padding: 80px 5%; }
+  .section-tag {
+    display: inline-block; background: rgba(76,175,80,0.1);
+    color: var(--green); font-weight: 700; font-size: 0.78rem;
+    padding: 5px 14px; border-radius: 50px; margin-bottom: 12px;
+    border: 1px solid rgba(76,175,80,0.2);
+  }
+  .section-title {
+    font-family: 'Poppins', sans-serif; font-weight: 900;
+    font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--text-dark);
+    margin-bottom: 10px;
+  }
+  .section-sub { color: var(--text-light); font-size: 0.95rem; margin-bottom: 40px; }
+  .text-center { text-align: center; }
+
+  /* About */
+  #tentang { background: var(--cream2); }
+  .about-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .about-img-wrap {
+    position: relative; border-radius: 24px; overflow: hidden;
+    box-shadow: 0 20px 50px rgba(76,175,80,0.2);
+  }
+  .about-img {
+    width: 100%; aspect-ratio: 4/3; object-fit: cover;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 6rem;
+  }
+  .about-img-placeholder {
+    width: 100%; aspect-ratio: 4/3;
+    background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 50%, #81c784 100%);
+    border-radius: 24px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 4rem; gap: 10px;
+  }
+  .about-badge {
+    position: absolute; bottom: 20px; right: 20px;
+    background: var(--orange); color: white;
+    padding: 10px 18px; border-radius: 50px;
+    font-weight: 800; font-size: 0.85rem;
+    box-shadow: 0 4px 16px rgba(255,167,38,0.4);
+  }
+  .about-info { display: flex; flex-direction: column; gap: 14px; margin-top: 24px; }
+  .about-info-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: rgba(76,175,80,0.06); padding: 14px 18px; border-radius: var(--radius-sm);
+    border-left: 3px solid var(--green);
+  }
+  .about-info-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+  .about-info-text { font-size: 0.9rem; color: var(--text-mid); font-weight: 600; line-height: 1.5; }
+
+  /* Menu */
+  #menu { background: var(--cream); }
+  .menu-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 22px;
+  }
+  .menu-card {
+    background: white; border-radius: var(--radius);
+    overflow: hidden; box-shadow: var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .menu-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+  .menu-img {
+    width: 100%; aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem;
+    position: relative; overflow: hidden;
+  }
+  .menu-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.4s ease;
+    display: block;
+  }
+  .menu-card:hover .menu-img img { transform: scale(1.07); }
+  .menu-img-alpukat { background: linear-gradient(135deg, #c8e6c9, #a5d6a7); }
+  .menu-img-mangga { background: linear-gradient(135deg, #fff9c4, #ffee58); }
+  .menu-img-strawberry { background: linear-gradient(135deg, #fce4ec, #f48fb1); }
+  .menu-img-jeruk { background: linear-gradient(135deg, #fff3e0, #ffcc80); }
+  .menu-img-buahnaga { background: linear-gradient(135deg, #f3e5f5, #ce93d8); }
+  .menu-img-cappuccino { background: linear-gradient(135deg, #efebe9, #bcaaa4); }
+  .menu-body { padding: 16px; }
+  .menu-name { font-weight: 800; font-size: 0.95rem; color: var(--text-dark); margin-bottom: 4px; }
+  .menu-price { color: var(--orange); font-weight: 900; font-size: 1rem; margin-bottom: 12px; }
+  .btn-pesan-kecil {
+    width: 100%; background: var(--green); color: white;
+    border: none; padding: 9px 0; border-radius: 50px;
+    font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    transition: all 0.2s; font-family: 'Nunito', sans-serif;
+    text-decoration: none; display: block; text-align: center;
+  }
+  .btn-pesan-kecil:hover { background: var(--green-dark); transform: scale(1.03); }
+
+  /* Features */
+  #keunggulan { background: linear-gradient(135deg, #f1f8f1 0%, #fffde7 100%); }
+  .feat-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;
+  }
+  .feat-card {
+    background: white; border-radius: var(--radius); padding: 28px 22px; text-align: center;
+    box-shadow: var(--shadow); transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .feat-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--green), var(--orange));
+  }
+  .feat-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+  .feat-icon { font-size: 2.5rem; margin-bottom: 12px; }
+  .feat-title { font-weight: 800; font-size: 1rem; color: var(--text-dark); margin-bottom: 8px; }
+  .feat-desc { font-size: 0.85rem; color: var(--text-light); line-height: 1.55; }
+
+  /* Gallery */
+  #galeri { background: var(--cream2); }
+  .gallery-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  .gallery-item {
+    aspect-ratio: 1; border-radius: var(--radius-sm);
+    overflow: hidden; cursor: pointer; position: relative;
+  }
+  .gallery-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s, filter 0.3s;
+    display: block;
+  }
+  .gallery-img-wrap {
+    width: 100%; height: 100%; overflow: hidden;
+  }
+  .gallery-item:hover .gallery-img { transform: scale(1.08); filter: brightness(0.85); }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: rgba(76,175,80,0.0); display: flex;
+    align-items: center; justify-content: center;
+    transition: background 0.3s; border-radius: var(--radius-sm);
+    color: white; font-weight: 800; font-size: 1rem; opacity: 0;
+  }
+  .gallery-item:hover .gallery-overlay { background: rgba(76,175,80,0.45); opacity: 1; }
+  .g1 { background: linear-gradient(135deg, #c8e6c9, #a5d6a7); }
+  .g2 { background: linear-gradient(135deg, #fff9c4, #ffd54f); }
+  .g3 { background: linear-gradient(135deg, #fce4ec, #f06292); }
+  .g4 { background: linear-gradient(135deg, #fff3e0, #ffb74d); }
+  .g5 { background: linear-gradient(135deg, #f3e5f5, #ba68c8); }
+  .g6 { background: linear-gradient(135deg, #e8f5e9, #4caf50); }
+
+  /* Lightbox */
+  #lightbox {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85); z-index: 5000;
+    align-items: center; justify-content: center;
+    flex-direction: column; gap: 16px;
+  }
+  #lightbox.open { display: flex; }
+  .lightbox-content {
+    width: min(500px, 90vw); aspect-ratio: 1;
+    border-radius: var(--radius); overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    background: #111;
+  }
+  .lightbox-content img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .lightbox-close {
+    color: white; font-size: 2rem; cursor: pointer; background: rgba(255,255,255,0.15);
+    border: none; border-radius: 50%; width: 48px; height: 48px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .lightbox-close:hover { background: rgba(255,255,255,0.3); }
+
+  /* Testimonials */
+  #testimoni { background: var(--cream); }
+  .testi-inner { max-width: 800px; margin: 0 auto; position: relative; }
+  .testi-slider { overflow: hidden; }
+  .testi-track { display: flex; transition: transform 0.5s ease; }
+  .testi-slide {
+    min-width: 100%; padding: 0 16px;
+  }
+  .testi-card {
+    background: white; border-radius: var(--radius); padding: 36px 32px; text-align: center;
+    box-shadow: var(--shadow); position: relative;
+  }
+  .testi-card::before {
+    content: '"'; position: absolute; top: 20px; left: 28px;
+    font-size: 5rem; color: var(--green); opacity: 0.15;
+    font-family: Georgia, serif; line-height: 1;
+  }
+  .testi-text { font-size: 1.05rem; color: var(--text-mid); line-height: 1.7; margin-bottom: 16px; font-style: italic; font-weight: 600; }
+  .testi-stars { color: #FFA726; font-size: 1.2rem; margin-bottom: 14px; }
+  .testi-avatar { width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 8px; font-size: 1.8rem; display: flex; align-items: center; justify-content: center; background: rgba(76,175,80,0.12); }
+  .testi-name { font-weight: 800; color: var(--green); font-size: 0.9rem; }
+  .testi-dots { display: flex; justify-content: center; gap: 8px; margin-top: 24px; }
+  .testi-dot { width: 10px; height: 10px; border-radius: 50%; background: #ccc; border: none; cursor: pointer; transition: all 0.2s; padding: 0; }
+  .testi-dot.active { background: var(--green); width: 28px; border-radius: 5px; }
+
+  /* CTA */
+  #cta-section {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 50%, #66BB6A 100%);
+    text-align: center; padding: 80px 5%;
+    position: relative; overflow: hidden;
+  }
+  #cta-section::before {
+    content: ''; position: absolute; width: 400px; height: 400px;
+    background: rgba(255,255,255,0.06); border-radius: 50%;
+    top: -100px; right: -100px;
+  }
+  #cta-section::after {
+    content: ''; position: absolute; width: 300px; height: 300px;
+    background: rgba(255,255,255,0.06); border-radius: 50%;
+    bottom: -80px; left: -80px;
+  }
+  .cta-inner { max-width: 700px; margin: 0 auto; position: relative; z-index: 1; }
+  .cta-icon { font-size: 3rem; margin-bottom: 16px; }
+  .cta-title { font-family: 'Poppins', sans-serif; font-weight: 900; font-size: clamp(1.8rem, 3.5vw, 2.8rem); color: white; margin-bottom: 14px; }
+  .cta-sub { color: rgba(255,255,255,0.88); font-size: 1rem; margin-bottom: 32px; line-height: 1.7; }
+  .btn-cta-wa {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #25D366; color: white;
+    padding: 16px 40px; border-radius: 50px;
+    font-weight: 800; font-size: 1.1rem; text-decoration: none;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    transition: all 0.3s; border: none; cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+  }
+  .btn-cta-wa:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.35); background: #1eba57; }
+
+  /* Contact */
+  #kontak { background: var(--cream); }
+  .kontak-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start;
+  }
+  .kontak-info { display: flex; flex-direction: column; gap: 16px; }
+  .kontak-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    background: white; padding: 20px; border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+  }
+  .kontak-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: rgba(76,175,80,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+  .kontak-label { font-weight: 800; font-size: 0.82rem; color: var(--green); margin-bottom: 3px; }
+  .kontak-val { font-size: 0.9rem; color: var(--text-mid); line-height: 1.5; font-weight: 600; }
+  .maps-embed {
+    border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow); height: 360px; background: #e8f5e9;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 16px;
+  }
+  .maps-embed iframe { width: 100%; height: 100%; border: none; display: block; }
+
+  /* Footer */
+  footer {
+    background: #1a2e1a; color: rgba(255,255,255,0.85);
+    padding: 60px 5% 0;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 50px;
+    padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-logo { font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 1.5rem; color: #81c784; margin-bottom: 12px; }
+  .footer-logo span { color: var(--orange); }
+  .footer-desc { font-size: 0.88rem; opacity: 0.7; line-height: 1.7; }
+  .footer-h { font-weight: 800; color: #81c784; margin-bottom: 18px; font-size: 0.95rem; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+  .footer-links a:hover { color: #81c784; }
+  .social-links { display: flex; gap: 12px; margin-top: 6px; }
+  .social-btn {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.08); padding: 10px 16px; border-radius: 50px;
+    color: rgba(255,255,255,0.8); text-decoration: none;
+    font-size: 0.82rem; font-weight: 700; transition: all 0.2s;
+  }
+  .social-btn:hover { background: var(--green); color: white; }
+  .footer-bottom {
+    background: #122012; text-align: center;
+    padding: 18px; font-size: 0.82rem; color: rgba(255,255,255,0.45);
+    margin: 0 -5%;
+  }
+
+  /* Floating WA */
+  .wa-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 900;
+    width: 58px; height: 58px; border-radius: 50%;
+    background: #25D366; color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.7rem; text-decoration: none;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.5);
+    transition: all 0.3s; animation: pulse-wa 2s infinite;
+  }
+  .wa-float:hover { transform: scale(1.12); box-shadow: 0 10px 30px rgba(37,211,102,0.6); }
+  @keyframes pulse-wa {
+    0%,100%{box-shadow:0 6px 24px rgba(37,211,102,0.5)}
+    50%{box-shadow:0 6px 40px rgba(37,211,102,0.8), 0 0 0 12px rgba(37,211,102,0.1)}
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .about-inner { grid-template-columns: 1fr; gap: 30px; }
+    .kontak-inner { grid-template-columns: 1fr; }
+    .feat-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-inner { grid-template-columns: 1fr 1fr; gap: 30px; }
+    .info-cards { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .btn-order.desktop { display: none; }
+    .hamburger { display: flex; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .feat-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .feat-grid { grid-template-columns: 1fr 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .social-links { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loading">
+  <div class="loading-icon">🍹</div>
+  <div class="loading-text">KK Jus Salatiga</div>
+  <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#beranda" class="nav-logo">
+      <span class="nav-logo-icon">🍹</span>
+      <span>KK Jus <span>Salatiga</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#beranda">Beranda</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#tentang">Tentang Kami</a></li>
+      <li><a href="#galeri">Galeri</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="dark-toggle" onclick="toggleDark()" aria-label="Toggle dark mode">🌙</button>
+      <a href="https://wa.me/6281234567890" target="_blank" class="btn-order desktop">🛒 Pesan Sekarang</a>
+      <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#beranda" onclick="closeMobile()">🏠 Beranda</a>
+    <a href="#menu" onclick="closeMobile()">🍹 Menu</a>
+    <a href="#tentang" onclick="closeMobile()">ℹ️ Tentang Kami</a>
+    <a href="#galeri" onclick="closeMobile()">📷 Galeri</a>
+    <a href="#kontak" onclick="closeMobile()">📞 Kontak</a>
+    <a href="https://wa.me/6281234567890" class="btn-order" target="_blank">🛒 Pesan Sekarang</a>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="beranda">
+  <div class="hero-deco hero-deco-1"></div>
+  <div class="hero-deco hero-deco-2"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge reveal">🌿 Segar & Sehat Setiap Hari</div>
+      <h1 class="hero-title reveal reveal-delay-1">
+        <span class="accent-green">Jus Segar,</span><br>
+        <span class="accent-orange">Sehat,</span> dan<br>
+        Menyegarkan<br>Setiap Hari
+      </h1>
+      <p class="hero-sub reveal reveal-delay-2">
+        Nikmati berbagai pilihan jus buah segar dengan bahan berkualitas terbaik dan harga terjangkau hanya di KK Jus Salatiga.
+      </p>
+      <div class="hero-btns reveal reveal-delay-3">
+        <a href="#menu" class="btn-primary">🍹 Lihat Menu</a>
+        <a href="https://wa.me/6281234567890?text=Halo%20KK%20Jus%20Salatiga,%20saya%20ingin%20pesan%20jus" target="_blank" class="btn-wa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Pesan via WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual reveal reveal-delay-2">
+      <div class="hero-glass">
+        <span class="hero-leaf l1">🍃</span>
+        <span class="hero-leaf l2">🌿</span>
+        <span class="hero-leaf l3">🍀</span>
+        <div class="juice-grid">
+          <div class="juice-item">
+            <img class="juice-photo" src="https://images.unsplash.com/photo-1623123093799-70a72826e167?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Jus Alpukat" onerror="this.style.display='none';this.nextSibling.style.display='block'"><span style="display:none;font-size:2.2rem">🥑</span>
+            <div class="juice-name">Jus Alpukat</div>
+            <div class="juice-price">Rp10.000</div>
+          </div>
+          <div class="juice-item">
+            <img class="juice-photo" src="https://images.unsplash.com/photo-1546173159-315724a31696?w=200&q=80" alt="Jus Mangga" onerror="this.style.display='none';this.nextSibling.style.display='block'"><span style="display:none;font-size:2.2rem">🥭</span>
+            <div class="juice-name">Jus Mangga</div>
+            <div class="juice-price">Rp8.000</div>
+          </div>
+          <div class="juice-item">
+            <img class="juice-photo" src="https://images.unsplash.com/photo-1497534446932-c925b458314e?w=200&q=80" alt="Jus Strawberry" onerror="this.style.display='none';this.nextSibling.style.display='block'"><span style="display:none;font-size:2.2rem">🍓</span>
+            <div class="juice-name">Jus Strawberry</div>
+            <div class="juice-price">Rp10.000</div>
+          </div>
+          <div class="juice-item">
+            <img class="juice-photo" src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=200&q=80" alt="Jus Jeruk" onerror="this.style.display='none';this.nextSibling.style.display='block'"><span style="display:none;font-size:2.2rem">🍊</span>
+            <div class="juice-name">Jus Jeruk</div>
+            <div class="juice-price">Rp8.000</div>
+          </div>
+          <div class="juice-item">
+            <img class="juice-photo" src="https://i.pinimg.com/originals/fb/1d/c0/fb1dc09fbd83995b409171c60278f37e.png" alt="Jus Buah Naga" onerror="this.style.display='none';this.nextSibling.style.display='block'"><span style="display:none;font-size:2.2rem">🐉</span>
+            <div class="juice-name">Jus Buah Naga</div>
+            <div class="juice-price">Rp8.000</div>
+          </div>
+          <div class="juice-item">
+            <img class="juice-photo" src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=200&q=80" alt="Cappuccino" onerror="this.style.display='none';this.nextSibling.style.display='block'"><span style="display:none;font-size:2.2rem">☕</span>
+            <div class="juice-name">Cappuccino</div>
+            <div class="juice-price">Rp8.000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Info Cards -->
+<div class="info-section">
+  <div class="info-cards">
+    <div class="info-card reveal">
+      <div class="info-icon">🕒</div>
+      <div class="info-title">Jam Operasional</div>
+      <div class="info-text">Buka Setiap Hari<br><strong>09.00 – 20.00</strong></div>
+    </div>
+    <div class="info-card reveal reveal-delay-1">
+      <div class="info-icon">📍</div>
+      <div class="info-title">Lokasi</div>
+      <div class="info-text">Jl. Kartini No. 15<br><strong>Salatiga</strong></div>
+    </div>
+    <div class="info-card reveal reveal-delay-2">
+      <div class="info-icon">🛵</div>
+      <div class="info-title">Delivery</div>
+      <div class="info-text">Tersedia pemesanan melalui<br><strong>WhatsApp dan GoFood</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- Tentang Kami -->
+<section id="tentang">
+  <div class="about-inner">
+    <div class="about-img-wrap reveal">
+      <img
+        src="toko.png"
+        alt="Toko KK Jus Salatiga"
+        style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;display:block;"
+        onerror="this.outerHTML='<div class=\'about-img-placeholder\'><span>🏪</span><div style=\'font-size:1rem;font-weight:800;color:#4CAF50;font-family:Poppins,sans-serif;\'>KK JUS SALATIGA</div></div>'"
+      >
+      <div class="about-badge">⭐ Terpercaya Sejak 2020</div>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <span class="section-tag">🍹 Tentang Kami</span>
+      <h2 class="section-title">Kenali Kami<br>Lebih Dekat</h2>
+      <p style="color:var(--text-light);font-size:0.95rem;line-height:1.8;margin-bottom:24px;">
+        KK Jus Salatiga merupakan usaha minuman jus buah segar yang menyediakan berbagai pilihan jus sehat dengan cita rasa terbaik. Kami menggunakan buah pilihan berkualitas untuk menjaga rasa, kesegaran, dan kepuasan pelanggan.
+      </p>
+      <div class="about-info">
+        <div class="about-info-item">
+          <span class="about-info-icon">📍</span>
+          <div class="about-info-text">Jl. Kartini No.15 Salatiga</div>
+        </div>
+        <div class="about-info-item">
+          <span class="about-info-icon">🕒</span>
+          <div class="about-info-text">Buka setiap hari<br>09.00 – 20.00</div>
+        </div>
+        <div class="about-info-item">
+          <span class="about-info-icon">🛵</span>
+          <div class="about-info-text">Melayani pemesanan online dan delivery</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Menu Favorit -->
+<section id="menu">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="text-center reveal">
+      <span class="section-tag">🍹 Menu Kami</span>
+      <h2 class="section-title">Menu Favorit</h2>
+      <p class="section-sub">Pilihan jus favorit pelanggan setiap hari</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card reveal">
+        <div class="menu-img menu-img-alpukat">
+          <img src="https://images.unsplash.com/photo-1623123093799-70a72826e167?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Jus Alpukat" loading="lazy" onerror="this.parentElement.innerHTML='🥑'">
+        </div>
+        <div class="menu-body">
+          <div class="menu-name">Jus Alpukat</div>
+          <div class="menu-price">Rp10.000</div>
+          <a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20pesan%20Jus%20Alpukat" target="_blank" class="btn-pesan-kecil">🛒 Pesan</a>
+        </div>
+      </div>
+      <div class="menu-card reveal reveal-delay-1">
+        <div class="menu-img menu-img-mangga">
+          <img src="https://images.unsplash.com/photo-1546173159-315724a31696?w=400&q=80" alt="Jus Mangga" loading="lazy" onerror="this.parentElement.innerHTML='🥭'">
+        </div>
+        <div class="menu-body">
+          <div class="menu-name">Jus Mangga</div>
+          <div class="menu-price">Rp8.000</div>
+          <a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20pesan%20Jus%20Mangga" target="_blank" class="btn-pesan-kecil">🛒 Pesan</a>
+        </div>
+      </div>
+      <div class="menu-card reveal reveal-delay-2">
+        <div class="menu-img menu-img-strawberry">
+          <img src="https://images.unsplash.com/photo-1497534446932-c925b458314e?w=400&q=80" alt="Jus Strawberry" loading="lazy" onerror="this.parentElement.innerHTML='🍓'">
+        </div>
+        <div class="menu-body">
+          <div class="menu-name">Jus Strawberry</div>
+          <div class="menu-price">Rp10.000</div>
+          <a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20pesan%20Jus%20Strawberry" target="_blank" class="btn-pesan-kecil">🛒 Pesan</a>
+        </div>
+      </div>
+      <div class="menu-card reveal reveal-delay-3">
+        <div class="menu-img menu-img-jeruk">
+          <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400&q=80" alt="Jus Jeruk" loading="lazy" onerror="this.parentElement.innerHTML='🍊'">
+        </div>
+        <div class="menu-body">
+          <div class="menu-name">Jus Jeruk</div>
+          <div class="menu-price">Rp8.000</div>
+          <a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20pesan%20Jus%20Jeruk" target="_blank" class="btn-pesan-kecil">🛒 Pesan</a>
+        </div>
+      </div>
+      <div class="menu-card reveal reveal-delay-4">
+        <div class="menu-img menu-img-buahnaga">
+          <img src="https://i.pinimg.com/originals/fb/1d/c0/fb1dc09fbd83995b409171c60278f37e.png" alt="Jus Buah Naga" loading="lazy" onerror="this.parentElement.innerHTML='🐉'">
+        </div>
+        <div class="menu-body">
+          <div class="menu-name">Jus Buah Naga</div>
+          <div class="menu-price">Rp8.000</div>
+          <a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20pesan%20Jus%20Buah%20Naga" target="_blank" class="btn-pesan-kecil">🛒 Pesan</a>
+        </div>
+      </div>
+      <div class="menu-card reveal reveal-delay-4">
+        <div class="menu-img menu-img-cappuccino">
+          <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&q=80" alt="Cappuccino Original" loading="lazy" onerror="this.parentElement.innerHTML='☕'">
+        </div>
+        <div class="menu-body">
+          <div class="menu-name">Cappuccino Original</div>
+          <div class="menu-price">Rp8.000</div>
+          <a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20pesan%20Cappuccino%20Original" target="_blank" class="btn-pesan-kecil">🛒 Pesan</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Keunggulan -->
+<section id="keunggulan">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="text-center reveal">
+      <span class="section-tag">⭐ Keunggulan</span>
+      <h2 class="section-title">Mengapa Memilih<br>KK Jus Salatiga?</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card reveal">
+        <div class="feat-icon">🍓</div>
+        <div class="feat-title">Buah Segar</div>
+        <div class="feat-desc">Menggunakan buah pilihan segar setiap hari untuk kualitas terbaik.</div>
+      </div>
+      <div class="feat-card reveal reveal-delay-1">
+        <div class="feat-icon">💰</div>
+        <div class="feat-title">Harga Terjangkau</div>
+        <div class="feat-desc">Harga ramah untuk semua kalangan tanpa mengorbankan kualitas.</div>
+      </div>
+      <div class="feat-card reveal reveal-delay-2">
+        <div class="feat-icon">🛵</div>
+        <div class="feat-title">Bisa Delivery</div>
+        <div class="feat-desc">Pemesanan mudah melalui WhatsApp dan GoFood untuk area Salatiga.</div>
+      </div>
+      <div class="feat-card reveal reveal-delay-3">
+        <div class="feat-icon">⭐</div>
+        <div class="feat-title">Rasa Terbaik</div>
+        <div class="feat-desc">Segar, nikmat, dan bikin ketagihan. Kepuasan pelanggan prioritas kami.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Galeri -->
+<section id="galeri">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="text-center reveal">
+      <span class="section-tag">📷 Galeri</span>
+      <h2 class="section-title">Galeri KK Jus</h2>
+      <p class="section-sub">Lihat berbagai produk segar kami</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal" onclick="openLightbox('https://images.unsplash.com/photo-1623428187969-5da2dcea5ebf?w=800&q=80','Jus Alpukat')">
+        <div class="gallery-img-wrap">
+          <img class="gallery-img" src="https://images.unsplash.com/photo-1623123093799-70a72826e167?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Jus Alpukat" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:4rem;background:linear-gradient(135deg,#c8e6c9,#a5d6a7)\'>🥑</div>'">
+        </div>
+        <div class="gallery-overlay">🔍 Lihat</div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('https://images.unsplash.com/photo-1546173159-315724a31696?w=800&q=80','Jus Mangga')">
+        <div class="gallery-img-wrap">
+          <img class="gallery-img" src="https://images.unsplash.com/photo-1546173159-315724a31696?w=600&q=80" alt="Jus Mangga" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:4rem;background:linear-gradient(135deg,#fff9c4,#ffd54f)\'>🥭</div>'">
+        </div>
+        <div class="gallery-overlay">🔍 Lihat</div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('https://images.unsplash.com/photo-1497534446932-c925b458314e?w=800&q=80','Jus Strawberry')">
+        <div class="gallery-img-wrap">
+          <img class="gallery-img" src="https://images.unsplash.com/photo-1497534446932-c925b458314e?w=600&q=80" alt="Jus Strawberry" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:4rem;background:linear-gradient(135deg,#fce4ec,#f06292)\'>🍓</div>'">
+        </div>
+        <div class="gallery-overlay">🔍 Lihat</div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=800&q=80','Jus Jeruk')">
+        <div class="gallery-img-wrap">
+          <img class="gallery-img" src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600&q=80" alt="Jus Jeruk" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:4rem;background:linear-gradient(135deg,#fff3e0,#ffb74d)\'>🍊</div>'">
+        </div>
+        <div class="gallery-overlay">🔍 Lihat</div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-4" onclick="openLightbox('https://images.unsplash.com/photo-1689788562822-cc0e48bb7694?w=800&q=80','Jus Buah Naga')">
+        <div class="gallery-img-wrap">
+          <img class="gallery-img" src="https://i.pinimg.com/originals/fb/1d/c0/fb1dc09fbd83995b409171c60278f37e.png" alt="Jus Buah Naga" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:4rem;background:linear-gradient(135deg,#f3e5f5,#ba68c8)\'>🐉</div>'">
+        </div>
+        <div class="gallery-overlay">🔍 Lihat</div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-4" onclick="openLightbox('https://images.unsplash.com/photo-1689788562822-cc0e48bb7694?w=800&q=80','Jus Buah Naga')">
+        <div class="gallery-img-wrap">
+          <img class="gallery-img" src="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20pesan%20Cappuccino%20Original" alt="Jus Buah Naga" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:4rem;background:linear-gradient(135deg,#f3e5f5,#ba68c8)\'>🐉</div>'">
+        </div>
+        <div class="gallery-overlay">🔍 Lihat</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-content" id="lightboxContent"></div>
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+</div>
+
+<!-- Testimoni -->
+<section id="testimoni">
+  <div style="max-width:800px;margin:0 auto">
+    <div class="text-center reveal">
+      <span class="section-tag">💬 Testimoni</span>
+      <h2 class="section-title">Apa Kata Pelanggan?</h2>
+    </div>
+    <div class="testi-inner reveal">
+      <div class="testi-slider">
+        <div class="testi-track" id="testiTrack">
+          <div class="testi-slide">
+            <div class="testi-card">
+              <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+              <p class="testi-text">"Jusnya segar banget dan buahnya terasa asli. Suka banget sama Jus Alpukatnya, creamy dan enak!"</p>
+              <div class="testi-avatar">😊</div>
+              <div class="testi-name">Budi Santoso</div>
+            </div>
+          </div>
+          <div class="testi-slide">
+            <div class="testi-card">
+              <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+              <p class="testi-text">"Harga murah tapi kualitas premium. Jus Mangga favorit saya, manis dan segar banget!"</p>
+              <div class="testi-avatar">😄</div>
+              <div class="testi-name">Siti Rahayu</div>
+            </div>
+          </div>
+          <div class="testi-slide">
+            <div class="testi-card">
+              <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+              <p class="testi-text">"Pesan lewat WhatsApp cepat dan praktis. Orderan datang dalam waktu singkat, rekomended!"</p>
+              <div class="testi-avatar">🥰</div>
+              <div class="testi-name">Dewi Kusuma</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-dots">
+        <button class="testi-dot active" onclick="goSlide(0)"></button>
+        <button class="testi-dot" onclick="goSlide(1)"></button>
+        <button class="testi-dot" onclick="goSlide(2)"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div id="cta-section">
+  <div class="cta-inner reveal">
+    <div class="cta-icon">🍹</div>
+    <h2 class="cta-title">Siap Menikmati Jus Segar Hari Ini?</h2>
+    <p class="cta-sub">Pesan sekarang dan rasakan kesegaran buah pilihan terbaik dari KK Jus Salatiga.</p>
+    <a href="https://wa.me/6281234567890?text=Halo%20KK%20Jus%20Salatiga,%20saya%20ingin%20pesan%20jus%20sekarang!" target="_blank" class="btn-cta-wa">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Pesan Via WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- Kontak -->
+<section id="kontak">
+  <div class="kontak-inner">
+    <div>
+      <span class="section-tag reveal">📞 Hubungi Kami</span>
+      <h2 class="section-title reveal">Kontak</h2>
+      <div class="kontak-info">
+        <div class="kontak-item reveal">
+          <div class="kontak-icon">📍</div>
+          <div>
+            <div class="kontak-label">ALAMAT</div>
+            <div class="kontak-val">Jl. Kartini No.15 Salatiga</div>
+          </div>
+        </div>
+        <div class="kontak-item reveal reveal-delay-1">
+          <div class="kontak-icon">📞</div>
+          <div>
+            <div class="kontak-label">TELEPON / WHATSAPP</div>
+            <div class="kontak-val">0812-3456-7890</div>
+          </div>
+        </div>
+        <div class="kontak-item reveal reveal-delay-2">
+          <div class="kontak-icon">🕒</div>
+          <div>
+            <div class="kontak-label">JAM OPERASIONAL</div>
+            <div class="kontak-val">Setiap Hari: 09.00 – 20.00</div>
+          </div>
+        </div>
+        <div class="kontak-item reveal reveal-delay-3">
+          <div class="kontak-icon">📧</div>
+          <div>
+            <div class="kontak-label">EMAIL</div>
+            <div class="kontak-val">info@kkjussalatiga.com</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="maps-embed">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3953.8485!2d110.4953!3d-7.3306!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a8a2f2f2f2f2f%3A0x0!2sJl.%20Kartini%2C%20Salatiga!5e0!3m2!1sid!2sid!4v1700000000000"
+          title="Lokasi KK Jus Salatiga"
+          allowfullscreen="" loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">🍹 KK Jus <span>Salatiga</span></div>
+      <p class="footer-desc">Jus buah segar berkualitas terbaik dengan harga terjangkau. Melayani dengan sepenuh hati untuk kepuasan pelanggan.</p>
+      <div class="social-links" style="margin-top:20px;">
+        <a href="#" class="social-btn">📸 Instagram</a>
+        <a href="https://wa.me/6281234567890" target="_blank" class="social-btn">💬 WhatsApp</a>
+        <a href="#" class="social-btn">🎵 TikTok</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-h">Menu Cepat</div>
+      <ul class="footer-links">
+        <li><a href="#beranda">🏠 Beranda</a></li>
+        <li><a href="#menu">🍹 Menu</a></li>
+        <li><a href="#tentang">ℹ️ Tentang Kami</a></li>
+        <li><a href="#galeri">📷 Galeri</a></li>
+        <li><a href="#kontak">📞 Kontak</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-h">Informasi</div>
+      <ul class="footer-links">
+        <li><a href="#">📍 Jl. Kartini No.15 Salatiga</a></li>
+        <li><a href="tel:081234567890">📞 0812-3456-7890</a></li>
+        <li><a href="#">🕒 09.00 – 20.00</a></li>
+        <li><a href="mailto:info@kkjussalatiga.com">📧 info@kkjussalatiga.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 KK Jus Salatiga. All Rights Reserved. Dibuat dengan ❤️ untuk pelanggan setia kami.
+  </div>
+</footer>
+
+<!-- Floating WA Button -->
+<a href="https://wa.me/6281234567890?text=Halo%20KK%20Jus%20Salatiga,%20saya%20ingin%20pesan!" target="_blank" class="wa-float" title="Chat WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+  // Loading
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loading').classList.add('hidden');
+    }, 1600);
+  });
+
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Dark mode
+  function toggleDark() {
+    document.body.classList.toggle('dark');
+    const btn = document.querySelector('.dark-toggle');
+    btn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+  }
+
+  // Mobile menu
+  function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+  function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => revealObserver.observe(el));
+
+  // Testimonial slider
+  let currentSlide = 0;
+  const track = document.getElementById('testiTrack');
+  const dots = document.querySelectorAll('.testi-dot');
+  function goSlide(n) {
+    currentSlide = n;
+    track.style.transform = `translateX(-${n * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === n));
+  }
+  setInterval(() => goSlide((currentSlide + 1) % 3), 4000);
+
+  // Lightbox
+  function openLightbox(imgUrl, name) {
+    const lb = document.getElementById('lightbox');
+    const content = document.getElementById('lightboxContent');
+    content.innerHTML = `<img src="${imgUrl}" alt="${name}" style="width:100%;height:100%;object-fit:cover">`;
+    lb.classList.add('open');
+  }
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+</body>
+</html>
